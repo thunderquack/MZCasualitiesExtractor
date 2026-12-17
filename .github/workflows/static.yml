@@ -42,7 +42,13 @@ jobs:
           git pull --rebase
 
       - name: Build extractor image
-        run: docker build --pull -t mz-extractor .
+        shell: bash
+        run: |
+          # Pull the public base image without inherited registry credentials.
+          export DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/mz-docker.XXXXXX")"
+          trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+          printf '%s\n' '{"auths":{}}' > "$DOCKER_CONFIG/config.json"
+          docker build --pull -t mz-extractor .
 
       - name: Run extractor in Docker
         run: |
