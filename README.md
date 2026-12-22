@@ -3,7 +3,7 @@
 
 ## Casualties
 
-As of **2026-12-21**, there have been **300131** confirmed[^1] fatalities.
+As of **2026-12-22**, there have been **300131** confirmed[^1] fatalities.
 Of these, **289134** have a known date of death.
 
 ## Chart
